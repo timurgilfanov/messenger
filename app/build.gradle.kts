@@ -17,6 +17,17 @@ roborazzi {
     outputDir.set(layout.projectDirectory.dir("src/test/screenshots"))
 }
 
+val isKotlinLspImport =
+    gradle.startParameter.systemPropertiesArgs["com.jetbrains.ls.imports.gradle"] == "true"
+
+androidComponents {
+    beforeVariants { variant ->
+        if (isKotlinLspImport) {
+            variant.androidTest.enable = false
+        }
+    }
+}
+
 android {
     namespace = "timur.gilfanov.messenger"
     compileSdk = libs.versions.compileSdk.get().toInt()

@@ -17,6 +17,17 @@ roborazzi {
     outputDir.set(layout.projectDirectory.dir("src/test/screenshots"))
 }
 
+val isKotlinLspImport =
+    gradle.startParameter.systemPropertiesArgs["com.jetbrains.ls.imports.gradle"] == "true"
+
+androidComponents {
+    beforeVariants { variant ->
+        if (isKotlinLspImport) {
+            variant.androidTest.enable = false
+        }
+    }
+}
+
 android {
     namespace = "timur.gilfanov.messenger"
     compileSdk = libs.versions.compileSdk.get().toInt()
@@ -173,9 +184,19 @@ tasks.register<JacocoReport>("jacocoExternalCoverageReport") {
 
     // Get build variant parameters (required)
     val buildFlavor = project.findProperty("buildFlavor") as String?
-        ?: throw GradleException("buildFlavor parameter is required")
     val buildType = project.findProperty("buildType") as String?
-        ?: throw GradleException("buildType parameter is required")
+    val externalCoverageFiles = project.findProperty("externalCoverageFiles")?.toString()
+    if (buildFlavor == null || buildType == null || externalCoverageFiles == null) {
+        val missingParameterErrors = listOfNotNull(
+            "buildFlavor parameter is required".takeIf { buildFlavor == null },
+            "buildType parameter is required".takeIf { buildType == null },
+            "externalCoverageFiles parameter is required. Provide comma-separated .ec file paths."
+                .takeIf { externalCoverageFiles == null },
+        )
+        setOnlyIf("Fail on missing required parameters") { true }
+        doFirst { throw GradleException(missingParameterErrors.joinToString("\n")) }
+        return@register
+    }
     val buildVariant = "${buildFlavor}${buildType.replaceFirstChar { it.uppercase() }}"
 
     reports {
@@ -243,19 +264,11 @@ tasks.register<JacocoReport>("jacocoExternalCoverageReport") {
     )
 
     // External coverage files passed via parameter
-    val externalCoverageFiles = project.findProperty("externalCoverageFiles")?.toString()
-    val coverageFiles = externalCoverageFiles?.split(",")?.map {
+    val coverageFiles = externalCoverageFiles.split(",").map {
         project.rootProject.file(it.trim())
     }
-
-    if (coverageFiles != null) {
-        executionData.setFrom(coverageFiles)
-        println("Using external coverage files: $coverageFiles")
-    } else {
-        throw GradleException(
-            "externalCoverageFiles parameter is required. Provide comma-separated .ec file paths.",
-        )
-    }
+    executionData.setFrom(coverageFiles)
+    println("Using external coverage files: $coverageFiles")
 }
 
 dependencies {

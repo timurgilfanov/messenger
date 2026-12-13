@@ -52,6 +52,7 @@ Full strategy in `docs/Testing Strategy.md`.
 - **`MockEngine` dispatcher in `runTest`**: When using Ktor's `MockEngine` inside `runTest`, set `mockEngine.config.dispatcher = Dispatchers.Unconfined` before constructing `HttpClient`. `MockEngine` defaults to `Dispatchers.IO`; `advanceUntilIdle()` cannot drain real IO threads, so the test scheduler reports idle while IO threads are still running the handler — causing non-deterministic interleaving in concurrency tests.
 
 ## Workflows
+- Debugging the app without Android Studio (JDWP attach from VS Code or `jdb`, `tools/debug-wait.sh`, Kotlin LSP import workaround): see `docs/debugging-without-android-studio.md`.
 - After editing any source file: run `./gradlew ktlintFormat detekt --auto-correct`
 - After changes that may affect compilation (e.g. modifying interfaces, adding/removing methods, changing signatures): run `./gradlew :app:compileMockDebugAndroidTestKotlin` to verify the androidTest sources compile.
 - Do not modify static analysis configuration files (e.g. `detekt*.yml`, `.editorconfig`, `ktlint` config) or suppress compilation warnings with `@Suppress` without explicit confirmation from the user.

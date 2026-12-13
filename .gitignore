@@ -41,3 +41,8 @@ review
 
 # ralphex progress logs
 .ralphex/progress/
+
+# Local VS Code settings (machine-specific paths)
+.vscode/settings.json
+# Eclipse JDT output folders created by VS Code Java extensions
+bin/

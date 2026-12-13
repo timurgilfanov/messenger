@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Attach to Android app (JDWP 8700)",
+      "type": "intellij_jvm",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 8700
+    }
+  ]
+}

@@ -551,7 +551,7 @@ jobs:
             --type instrumentation \
             --app app/build/outputs/apk/mock/debug/app-mock-debug.apk \
             --test app/build/outputs/apk/androidTest/mock/debug/app-mock-debug-androidTest.apk \
-            --device model=Pixel2.arm,version=30 \
+            --device model=MediumPhone.arm,version=30 \
             --timeout 5m \
             --environment-variables coverage=true,coverageFile=/sdcard/Download/coverage.ec,annotation=timur.gilfanov.messenger.annotations.FeatureTest \
             --directories-to-pull /sdcard/Download \
@@ -563,7 +563,7 @@ jobs:
             --type instrumentation \
             --app app/build/outputs/apk/mock/debug/app-mock-debug.apk \
             --test feature/auth/build/outputs/apk/androidTest/debug/auth-debug-androidTest.apk \
-            --device model=Pixel2.arm,version=30 \
+            --device model=MediumPhone.arm,version=30 \
             --timeout 5m \
             --environment-variables coverage=true,coverageFile=/sdcard/Download/coverage.ec,annotation=timur.gilfanov.messenger.annotations.FeatureTest \
             --directories-to-pull /sdcard/Download \
@@ -783,7 +783,7 @@ jobs:
             --type instrumentation \
             --app app/build/outputs/apk/mock/debug/app-mock-debug.apk \
             --test app/build/outputs/apk/androidTest/mock/debug/app-mock-debug-androidTest.apk \
-            --device model=Pixel2.arm,version=30 \
+            --device model=MediumPhone.arm,version=30 \
             --timeout 5m \
             --environment-variables coverage=true,coverageFile=/sdcard/Download/coverage.ec,annotation=timur.gilfanov.messenger.annotations.ApplicationTest \
             --directories-to-pull /sdcard/Download \

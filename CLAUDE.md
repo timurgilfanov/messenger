@@ -39,6 +39,7 @@ Architecture Records (AR) and Architecture Decision Records (ADR) are kept in `d
 
 ## Dependencies
 - When adding a new dependency, verify it is not deprecated and use the latest stable version (no alpha, beta, RC, or SNAPSHOT unless explicitly approved)
+- Java version is pinned in two places (build toolchain `javaVersion` in the version catalog and Gradle daemon JVM in `gradle/gradle-daemon-jvm.properties`); change both together — see "Java Version" in `docs/development-commands.md`
 
 ## Testing
 Full strategy in `docs/Testing Strategy.md`.

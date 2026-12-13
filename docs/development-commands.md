@@ -73,3 +73,23 @@
 # Generate category-specific coverage reports
 ./gradlew koverXmlReportMockDebug && ./gradlew generateCategorySpecificReports -PtestCategory=timur.gilfanov.messenger.annotations.Unit
 ```
+
+## Java Version
+The project uses Java 17 in two independent places. Keep them on the same version.
+
+| What | Configured in | Effect |
+|------|---------------|--------|
+| Build toolchain (Java/Kotlin compilation, source/target level, JVM unit tests) | `javaVersion` in `gradle/libs.versions.toml`, used by every module's `toolchain` / `jvmToolchain` | Bytecode and test JVM are identical on every machine |
+| Gradle daemon JVM (the JVM that runs Gradle and AGP) | `gradle/gradle-daemon-jvm.properties` | Gradle runs on 17 regardless of `JAVA_HOME`, the CI runner's default JDK, or an IDE's bundled JDK |
+
+The `org.gradle.toolchains.foojay-resolver-convention` plugin in `settings.gradle.kts` downloads a missing JDK into `~/.gradle/jdks`, for both the toolchain and the daemon. Any installed JDK can launch `./gradlew`; Gradle 8.13 itself cannot run on Java 25+, which is why the daemon is pinned.
+
+### Updating the Java version
+```bash
+# 1. Build toolchain: edit javaVersion in gradle/libs.versions.toml
+# 2. Daemon JVM: regenerate the criteria file (also refreshes download URLs)
+./gradlew updateDaemonJvm --jvm-version=<N>
+# 3. Verify
+./gradlew --version          # "Daemon JVM: Compatible with Java <N>"
+```
+Also update `java-version` in the `actions/setup-java` steps in `.github/workflows/*.yml` so CI stays consistent, and check that the Gradle and AGP versions support the new Java version.
